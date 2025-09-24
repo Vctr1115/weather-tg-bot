@@ -1,0 +1,11 @@
+{
+  "watch": ["*.js", "weather.js", "database.js", "config.js"],
+  "ignore": ["node_modules/", "logs/", "data/", "html-page/"],
+  "ext": "js,json",
+  "delay": "1000",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "verbose": true,
+  "restartable": "rs"
+}

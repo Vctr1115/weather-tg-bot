@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  weather-bot:
+    build: .
+    container_name: weather-bot-production
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    volumes:
+      # Монтируем логи наружу для просмотра
+      - ./logs:/app/logs
+      # Монтируем базу данных наружу для сохранности
+      - ./data:/app/data
+      # Монтируем конфиг файлы если нужно менять без пересборки
+      - ./config.js:/app/config.js:ro
+    networks:
+      - weather-bot-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  weather-bot-network:
+    driver: bridge
+
+# Опциональный volume для базы данных
+volumes:
+  bot-data:
+    driver: local

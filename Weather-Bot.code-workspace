@@ -1,0 +1,210 @@
+{
+  "folders": [
+    {
+      "name": "🤖 Bot Core",
+      "path": "./"
+    },
+    {
+      "name": "🌐 Web Interface",
+      "path": "./html-page"
+    }
+  ],
+  "settings": {
+    // JavaScript/Node.js настройки
+    "javascript.suggest.autoImports": true,
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "typescript.suggest.autoImports": true,
+
+    // HTML/CSS настройки
+    "html.format.indentInnerHtml": true,
+    "html.format.wrapLineLength": 120,
+    "css.validate": true,
+
+    // Общие настройки редактора
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": true,
+    "editor.trimAutoWhitespace": true,
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+
+    // Исключения из поиска
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/logs": true,
+      "**/weather.db": true,
+      "**/.git": true
+    },
+
+    // Исключения из файлового дерева
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/logs/*.log": true,
+      "**/.git": true
+    },
+
+    // Настройки для Docker файлов
+    "docker.showStartPage": false,
+
+    // Настройки для работы с базой данных SQLite
+    "sqlite.logLevel": "INFO"
+  },
+
+  "extensions": {
+    "recommendations": [
+      // JavaScript/Node.js разработка
+      "ms-vscode.vscode-node-azure-pack",
+      "bradlc.vscode-tailwindcss",
+
+      // HTML/CSS/Web разработка
+      "formulahendry.auto-rename-tag",
+      "vincaslt.highlight-matching-tag",
+      "ritwickdey.liveserver",
+
+      // Docker поддержка
+      "ms-azuretools.vscode-docker",
+
+      // База данных
+      "alexcvzz.vscode-sqlite",
+
+      // Общие инструменты
+      "esbenp.prettier-vscode",
+      "ms-vscode.vscode-json",
+      "redhat.vscode-yaml"
+    ]
+  },
+
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🚀 Start Bot",
+        "type": "shell",
+        "command": "node",
+        "args": ["bot.js"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "new",
+          "showReuseMessage": true
+        },
+        "options": {
+          "cwd": "${workspaceFolder:🤖 Bot Core}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🌐 Start Web Server",
+        "type": "shell",
+        "command": "python3",
+        "args": ["-m", "http.server", "8001"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "new",
+          "showReuseMessage": true
+        },
+        "options": {
+          "cwd": "${workspaceFolder:🌐 Web Interface}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🔄 Start Full Stack",
+        "dependsOrder": "parallel",
+        "dependsOn": ["🚀 Start Bot", "🌐 Start Web Server"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "🐳 Docker Compose Up",
+        "type": "shell",
+        "command": "docker-compose",
+        "args": ["up", "-d"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "new"
+        },
+        "options": {
+          "cwd": "${workspaceFolder:🤖 Bot Core}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🛑 Docker Compose Down",
+        "type": "shell",
+        "command": "docker-compose",
+        "args": ["down"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "new"
+        },
+        "options": {
+          "cwd": "${workspaceFolder:🤖 Bot Core}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "📦 Install Dependencies",
+        "type": "shell",
+        "command": "npm",
+        "args": ["install"],
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "new"
+        },
+        "options": {
+          "cwd": "${workspaceFolder:🤖 Bot Core}"
+        },
+        "problemMatcher": []
+      }
+    ]
+  },
+
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "🐛 Debug Bot",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder:🤖 Bot Core}/bot.js",
+        "env": {
+          "NODE_ENV": "development"
+        },
+        "console": "integratedTerminal",
+        "restart": true,
+        "runtimeExecutable": "node",
+        "skipFiles": [
+          "<node_internals>/**"
+        ]
+      },
+      {
+        "name": "🔧 Debug Weather Service",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder:🤖 Bot Core}/weather.js",
+        "env": {
+          "NODE_ENV": "development"
+        },
+        "console": "integratedTerminal"
+      }
+    ]
+  }
+}

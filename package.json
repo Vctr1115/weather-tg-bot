@@ -1,0 +1,29 @@
+{
+  "name": "weather-2bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "dev-watch": "nodemon --watch . --ext js --ignore node_modules index.js",
+    "prod": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "diagnostic": "node tools/diagnostic.js",
+    "clear-updates": "node tools/diagnostic.js clear-updates",
+    "check": "node tools/diagnostic.js check"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "dotenv": "^16.6.1",
+    "node-cron": "^4.2.1",
+    "sqlite3": "^5.1.7",
+    "telegraf": "^4.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

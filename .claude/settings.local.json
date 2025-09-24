@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(curl:*)",
+      "Bash(node:*)",
+      "Bash(docker logs:*)",
+      "Bash(./manage.sh:*)",
+      "Read(//home/vito/.config/**)",
+      "Bash(killall:*)",
+      "Bash(xfce4-power-manager:*)",
+      "Bash(systemd-inhibit:*)",
+      "Bash(chmod:*)",
+      "Bash(netlify deploy:*)",
+      "Bash(netlify link:*)",
+      "Bash(git config:*)",
+      "Bash(python3:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
