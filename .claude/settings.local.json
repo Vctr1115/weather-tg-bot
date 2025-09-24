@@ -15,7 +15,11 @@
       "Bash(netlify deploy:*)",
       "Bash(netlify link:*)",
       "Bash(git config:*)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "Bash(git reset:*)",
+      "Bash(git commit:*)",
+      "Bash(git rm:*)",
+      "Bash(git add:*)"
     ],
     "deny": [],
     "ask": []
