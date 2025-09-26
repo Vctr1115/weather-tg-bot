@@ -230,7 +230,7 @@ class WeatherBot {
 
             const welcomeMessage = `Привет! 👋
 
-Я бот для уведомлений о дожде. Я буду предупреждать вас, когда вероятность дождя превышает ${config.RAIN_THRESHOLD}%.
+Я бот для уведомлений о дожде. Я буду напоминать о зонте, когда вероятность дождя превышает ${config.UMBRELLA_THRESHOLD}%.
 
 🏙️ Напишите название вашего города:
 
@@ -267,7 +267,7 @@ class WeatherBot {
 
             const confirmMessage = `✅ Город успешно установлен: ${weatherData.city}
 
-Теперь я буду отправлять вам уведомления о дожде каждый час, если вероятность осадков превысит ${config.RAIN_THRESHOLD}%.
+Теперь я буду напоминать о зонте каждый час, если вероятность осадков превысит ${config.UMBRELLA_THRESHOLD}%.
 
 Текущая погода:
 ${this.weatherService.formatWeatherMessage(weatherData)}`;
@@ -471,7 +471,7 @@ ${this.weatherService.formatWeatherMessage(weatherData)}`;
                 ]
             };
 
-            await this.safeReply(ctx, `✅ Город успешно установлен: ${weatherData.city}\n\nТеперь я буду отправлять вам уведомления о дожде с ${config.NOTIFICATION_START_HOUR}:00 до ${config.NOTIFICATION_END_HOUR}:00, если вероятность осадков превысит ${config.RAIN_THRESHOLD}%.`, {
+            await this.safeReply(ctx, `✅ Город успешно установлен: ${weatherData.city}\n\nТеперь я буду напоминать о зонте с ${config.NOTIFICATION_START_HOUR}:00 до ${config.NOTIFICATION_END_HOUR}:00, если вероятность осадков превысит ${config.UMBRELLA_THRESHOLD}%.`, {
                 reply_markup: keyboard
             });
 
@@ -566,7 +566,7 @@ ${this.weatherService.formatWeatherMessage(weatherData)}`;
     }
 
     async handleHelpButton(chatId) {
-        const helpMessage = `📖 Справка по боту:\n\n🌧️ Бот автоматически отправляет уведомления с ${config.NOTIFICATION_START_HOUR}:00 до ${config.NOTIFICATION_END_HOUR}:00, если вероятность дождя превышает ${config.RAIN_THRESHOLD}%.\n\n☂️ Напоминание о зонте при вероятности ${config.UMBRELLA_THRESHOLD}% и выше\n🏙️ Вы можете изменить город в любое время\n🔔 Включать и отключать уведомления\n🌤️ Получать текущую погоду\n\n💡 Используйте кнопки меню для удобной навигации!`;
+        const helpMessage = `📖 Справка по боту:\n\n☂️ Бот автоматически напоминает о зонте с ${config.NOTIFICATION_START_HOUR}:00 до ${config.NOTIFICATION_END_HOUR}:00, если вероятность дождя превышает ${config.UMBRELLA_THRESHOLD}%.\n\n🏙️ Вы можете изменить город в любое время\n🔔 Включать и отключать уведомления\n🌤️ Получать текущую погоду\n\n💡 Используйте кнопки меню для удобной навигации!`;
 
         const keyboard = {
             inline_keyboard: [[
@@ -580,7 +580,7 @@ ${this.weatherService.formatWeatherMessage(weatherData)}`;
     }
 
     async sendRainAlert(chatId, weatherData) {
-        const alertMessage = `🌧️ Внимание! Высокая вероятность дождя в г. ${weatherData.city}
+    const alertMessage = `🌧️ Внимание! Высокая вероятность дождя в г. ${weatherData.city}
 
 📊 Вероятность осадков: ${weatherData.rainProbability}%
 🌡️ Температура: ${weatherData.temperature > 0 ? '+' : ''}${weatherData.temperature}°C
@@ -659,7 +659,7 @@ ${this.weatherService.formatWeatherMessage(weatherData)}`;
                 ]
             };
 
-            await this.bot.telegram.sendMessage(chatId, `✅ Город успешно установлен: ${weatherData.city}\n\nТеперь я буду отправлять вам уведомления о дожде с ${config.NOTIFICATION_START_HOUR}:00 до ${config.NOTIFICATION_END_HOUR}:00, если вероятность осадков превысит ${config.RAIN_THRESHOLD}%.`, {
+            await this.bot.telegram.sendMessage(chatId, `✅ Город успешно установлен: ${weatherData.city}\n\nТеперь я буду напоминать о зонте с ${config.NOTIFICATION_START_HOUR}:00 до ${config.NOTIFICATION_END_HOUR}:00, если вероятность осадков превысит ${config.UMBRELLA_THRESHOLD}%.`, {
                 reply_markup: keyboard
             });
 

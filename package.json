@@ -1,8 +1,11 @@
 {
   "name": "weather-2bot",
   "version": "1.0.0",
-  "description": "",
+  "description": "Telegram weather bot with rain notifications",
   "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js",

@@ -16,6 +16,9 @@ services:
       - ./config.js:/app/config.js:ro
     networks:
       - weather-bot-network
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
       interval: 30s
@@ -26,6 +29,10 @@ services:
 networks:
   weather-bot-network:
     driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "true"
+      com.docker.network.bridge.enable_ip_masquerade: "true"
+      com.docker.network.driver.mtu: "1500"
 
 # Опциональный volume для базы данных
 volumes:

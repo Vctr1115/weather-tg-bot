@@ -18,6 +18,10 @@ class WeatherService {
                     appid: this.apiKey,
                     units: 'metric',
                     lang: 'ru'
+                },
+                timeout: 10000,
+                headers: {
+                    'User-Agent': 'WeatherBot/1.0'
                 }
             });
 
@@ -79,7 +83,7 @@ class WeatherService {
         const rainEmoji = weatherData.rainProbability > config.RAIN_THRESHOLD ? '🌧️' : '☀️';
         let endMessage = 'Хорошая погода! 😊';
 
-        if (weatherData.rainProbability > config.RAIN_THRESHOLD) {
+        if (weatherData.rainProbability >= config.UMBRELLA_THRESHOLD) {
             endMessage = weatherData.rainProbability >= config.UMBRELLA_THRESHOLD ?
                 'Не забудьте зонт! ☂️' :
                 'Возможен дождь 🌦️';

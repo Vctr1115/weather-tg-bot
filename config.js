@@ -6,7 +6,7 @@ module.exports = {
     WEATHER_API_URL: 'https://api.openweathermap.org/data/2.5/weather',
     DB_PATH: './weather_bot.db',
     RAIN_THRESHOLD: 60,
-    UMBRELLA_THRESHOLD: 75,
+    UMBRELLA_THRESHOLD: 80,
     CHECK_INTERVAL: '0 * * * *',
     NOTIFICATION_START_HOUR: 10,
     NOTIFICATION_END_HOUR: 22

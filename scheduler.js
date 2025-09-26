@@ -16,7 +16,7 @@ class WeatherScheduler {
             await this.checkWeatherForAllUsers();
         }, {
             scheduled: true,
-            timezone: "Europe/Moscow"
+            timezone: "Asia/Bangkok"
         });
 
         console.log(`Планировщик запущен. Проверка погоды каждый час (${config.CHECK_INTERVAL})`);
@@ -32,7 +32,8 @@ class WeatherScheduler {
     async checkWeatherForAllUsers() {
         console.log('Начинаем проверку погоды для всех пользователей...');
 
-        const currentHour = new Date().getHours();
+    // compute current hour in Bangkok timezone to ensure notifications align with Bangkok time
+    const currentHour = parseInt(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false, timeZone: 'Asia/Bangkok' }).format(new Date()), 10);
 
         if (currentHour < config.NOTIFICATION_START_HOUR || currentHour >= config.NOTIFICATION_END_HOUR) {
             console.log(`Пропускаем отправку уведомлений в ночное время (${currentHour}:00). Разрешенное время: ${config.NOTIFICATION_START_HOUR}:00-${config.NOTIFICATION_END_HOUR}:00`);
@@ -67,7 +68,7 @@ class WeatherScheduler {
                 weatherData.description
             );
 
-            if (weatherData.rainProbability > config.RAIN_THRESHOLD) {
+            if (weatherData.rainProbability >= config.UMBRELLA_THRESHOLD) {
                 console.log(`Отправляем уведомление пользователю ${user.chat_id} - вероятность дождя: ${weatherData.rainProbability}%`);
 
                 const success = await this.sendRainAlert(user.chat_id, weatherData);
@@ -87,7 +88,7 @@ class WeatherScheduler {
     }
 
     async sendRainAlert(chatId, weatherData) {
-        const alertMessage = `🌧️ Внимание! Высокая вероятность дождя в г. ${weatherData.city}
+    const alertMessage = `🌧️ Внимание! Высокая вероятность дождя в г. ${weatherData.city}
 
 📊 Вероятность осадков: ${weatherData.rainProbability}%
 🌡️ Температура: ${weatherData.temperature > 0 ? '+' : ''}${weatherData.temperature}°C
